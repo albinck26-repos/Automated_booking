@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: nhsp-shift-assistant
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: nhsp-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NHSP_APP_ENV
+        value: production
+      - key: NHSP_PORTAL_HEADLESS
+        value: "true"
+      - key: NHSP_USE_MOCK_PORTAL
+        value: "false"
+      - key: NHSP_AUTO_BOOKING_ALLOWED_BY_POLICY
+        value: "false"
+      - key: NHSP_AUTO_BOOKING_MASTER_SWITCH
+        value: "false"
+      - key: NHSP_TELEGRAM_ENABLED
+        value: "true"
+      - key: NHSP_TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: NHSP_TELEGRAM_CHAT_ID
+        sync: false
+      - key: NHSP_CORS_ORIGINS
+        sync: false
